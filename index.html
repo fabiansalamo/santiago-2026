@@ -321,6 +321,16 @@ footer{text-align:center;color:var(--tx3);font-size:.8rem;margin-top:46px;paddin
       <div class="ar">›</div></div>
     <div class="bd">
       <div class="wxn" data-d="2026-08-26" data-loc="nieve"><div class="b">···</div><div class="x"><b>Clima en la montaña</b><small>cargando…</small></div></div>
+      <div class="n d">
+        🌨️ <b>PRONÓSTICO 24/8: sistema frontal fuerte en la cordillera.</b>
+        El Colorado / Valle Nevado con <b>nevadas y 100% de probabilidad de precipitación</b>,
+        máx <b>−1°C</b> / mín <b>−6°C</b> y ~8 cm de nieve nueva ese día (13 cm el martes 25).<br>
+        ➜ Nieve fresca = excelente para esquiar, <b>pero el camino a la montaña se cierra o exige
+        cadenas cuando nieva fuerte.</b> <b>Confirmar la salida por WhatsApp la noche del 25</b>
+        al <b>+56 9 6260 6008</b> antes de poner la alarma a las 05:15.<br>
+        ➜ Con esa temperatura: guantes impermeables, antiparras (no lentes de sol),
+        <b>buff/cuello</b> y capas térmicas. La sensación con viento es bastante peor.
+      </div>
       <ul class="tl">
         <li><div class="h">05:15</div><div class="t">⏰ <b>Despertador</b><small>Sale MUY temprano — dejar todo pronto la noche anterior</small></div></li>
         <li><div class="h">05:50</div><div class="t">Salir del depto<small>Parque Arauco está al lado, ~5-10 min</small></div></li>
@@ -400,6 +410,14 @@ footer{text-align:center;color:var(--tx3);font-size:.8rem;margin-top:46px;paddin
       <div class="ar">›</div></div>
     <div class="bd">
       <div class="wxn" data-d="2026-08-28" data-loc="maipo"><div class="b">···</div><div class="x"><b>Clima en el Cajón</b><small>cargando…</small></div></div>
+      <div class="n d">
+        🌨️ <b>PRONÓSTICO 24/8: el Cajón también está bajo el frente.</b> Máx <b>2°C</b> / mín <b>−1°C</b>,
+        <b>96% de probabilidad de precipitación</b> y acumulación de nieve importante entre el 26 y el 28
+        (~17-30 cm por día). Con el Yeso ya cerrado por el cierre invernal G-455, este día tiene
+        <b>alto riesgo de caerse entero</b>.<br>
+        ➜ Plan B recomendado para el viernes: día urbano techado —
+        <b>Museo Precolombino + Barrio Lastarria</b>, o <b>Sky Costanera</b> si abre visibilidad.
+      </div>
       <ul class="dot">
         <li>Día completo (~10-12 hrs), salida temprano</li>
         <li>El <b>Embalse del Yeso</b> es la postal turquesa — <b>pero en agosto no se accede</b></li>
@@ -525,6 +543,8 @@ footer{text-align:center;color:var(--tx3);font-size:.8rem;margin-top:46px;paddin
 
   <h2>✅ Pendientes</h2>
   <div class="ck">
+    <label><input type="checkbox"><span>🔴 <b>Confirmar la salida de ski la noche del 25</b> — WhatsApp +56 9 6260 6008: nieva fuerte, el camino puede cerrar o pedir cadenas</span></label>
+    <label><input type="checkbox"><span>🌧️ <b>Llevar paraguas / campera impermeable</b> — llueve en Santiago del 25 al 29 (68-98% todos los días)</span></label>
     <label><input type="checkbox"><span>🔴 <b>Alarma 05:15 el miércoles</b> — pick-up 06:15 en Parque Arauco</span></label>
     <label><input type="checkbox"><span><b>Llamar al operador</b> — ¿el pack incluye equipo, clase y ticket de andarivel?</span></label>
     <label><input type="checkbox"><span><b>Definir el plan de Mamá</b> para el miércoles 26</span></label>
@@ -618,13 +638,14 @@ footer{text-align:center;color:var(--tx3);font-size:.8rem;margin-top:46px;paddin
     maipo: {la:-33.75, lo:-70.15, n:'Cajón del Maipo'}
   };
 
-  // Promedios históricos 2020-2025 (Open-Meteo archive) — fallback cuando
-  // la fecha aún está fuera del alcance del pronóstico (16 días).
+  // Snapshot del pronóstico real Open-Meteo tomado el 2026-08-24 (día de salida).
+  // Es el fallback si la API no responde; el fetch en vivo lo pisa cuando anda.
+  // [max, min, prob. precipitación %]
   var HIST={
-    stgo:{'2026-08-24':[15.2,4.5,33],'2026-08-25':[16.5,6.5,17],'2026-08-26':[16.5,6.6,0],
-          '2026-08-27':[17.6,7.0,0],'2026-08-28':[17.4,7.5,0],'2026-08-29':[16.6,7.1,17]},
-    nieve:{'2026-08-26':[-1.8,-9.7,17]},
-    maipo:{'2026-08-28':[8.9,2.1,50]}
+    stgo:{'2026-08-24':[16.1,9.6,4],'2026-08-25':[20.2,12.0,98],'2026-08-26':[12.3,8.6,98],
+          '2026-08-27':[14.4,6.9,78],'2026-08-28':[15.3,7.2,68],'2026-08-29':[14.0,7.0,75]},
+    nieve:{'2026-08-26':[-1.4,-6.1,100]},
+    maipo:{'2026-08-28':[2.4,-0.6,96]}
   };
 
   // WMO weather code → emoji + texto
@@ -643,24 +664,28 @@ footer{text-align:center;color:var(--tx3);font-size:.8rem;margin-top:46px;paddin
     return ['🌡️','—'];
   }
   // Sin código WMO (histórico): deducir por prob. de lluvia y temperatura
-  function guess(mx,rain){
-    if(rain>=50) return mx<2?['🌨️','Probable nieve']:['🌧️','Probable lluvia'];
+  function guess(mx,rain,mn){
+    if(mn===undefined) mn=mx;
+    var snow = mx<3 || mn<0;
+    if(rain>=80) return snow?['❄️','Nieve casi segura']:['🌧️','Lluvia casi segura'];
+    if(rain>=50) return snow?['🌨️','Probable nieve']:['🌧️','Probable lluvia'];
     if(rain>=25) return ['🌦️','Chance de precipitación'];
     if(rain>0)   return ['⛅','Algo nuboso'];
-    return mx<2?['❄️','Frío y seco']:['☀️','Despejado'];
+    return snow?['❄️','Frío y seco']:['☀️','Despejado'];
   }
 
   function paint(el,ic,mx,mn,txt,live){
+    if(live===false) live=false;
     if(el.classList.contains('wxn')){
       el.querySelector('.b').textContent=ic;
       el.querySelector('.x b').textContent=txt+' · '+Math.round(mx)+'° / '+Math.round(mn)+'°';
       el.querySelector('.x small').textContent=
-        (live?'Pronóstico en vivo':'Promedio histórico 2020-2025')+' · '+el.dataset.locName;
+        (live?'Pronóstico en vivo':'Pronóstico Open-Meteo · 24 ago')+' · '+el.dataset.locName;
     }else{
       el.classList.remove('ld');
       el.querySelector('.ic').textContent=ic;
       el.querySelector('.tp').innerHTML='<b>'+Math.round(mx)+'°</b> / '+Math.round(mn)+'°';
-      el.title=txt+(live?' · pronóstico en vivo':' · promedio histórico')+' · '+el.dataset.locName;
+      el.title=txt+(live?' · pronóstico en vivo':' · pronóstico 24 ago')+' · '+el.dataset.locName;
     }
   }
 
@@ -672,7 +697,7 @@ footer{text-align:center;color:var(--tx3);font-size:.8rem;margin-top:46px;paddin
     var k=el.dataset.loc, d=el.dataset.d;
     el.dataset.locName=LOC[k].n;
     var h=HIST[k]&&HIST[k][d];
-    if(h){ var g=guess(h[0],h[2]); paint(el,g[0],h[0],h[1],g[1],false); }
+    if(h){ var g=guess(h[0],h[2],h[1]); paint(el,g[0],h[0],h[1],g[1],false); }
   });
 
   // 2) Intentar pronóstico real; si la fecha entra en el rango, pisa el histórico
